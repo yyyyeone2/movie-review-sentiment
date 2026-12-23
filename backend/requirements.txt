@@ -7,6 +7,7 @@ sqlalchemy
 # 감성 분석 모델(ONNX) 실행
 onnxruntime
 # 리뷰 글자를 토큰(숫자)으로 바꾸는 도구 (tokenizer.json 읽기)
-tokenizers
+# 1.0 버전부터 사용법이 완전히 바뀌어서 1.0 미만으로 고정
+tokenizers>=0.20,<1.0
 # 배열 계산
 numpy
