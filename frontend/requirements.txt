@@ -1,0 +1,6 @@
+# 웹 화면을 만드는 라이브러리
+streamlit
+# 백엔드(FastAPI)에 요청을 보내는 라이브러리
+requests
+# 리뷰 목록을 표로 보여줄 때 사용
+pandas

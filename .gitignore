@@ -1,0 +1,22 @@
+# 가상환경 (각자 컴퓨터에서 만들기)
+.venv/
+
+# 파이썬이 자동으로 만드는 캐시 파일
+__pycache__/
+*.pyc
+
+# 맥에서 자동으로 생기는 파일
+.DS_Store
+
+# SQLite 임시 파일
+*.db-journal
+
+# 양자화 전 ONNX 모델 (55MB, 서버에서는 model_int8.onnx만 사용)
+backend/sentiment_model/model.onnx
+
+# 내 컴퓨터에서만 쓰는 연습용 코드
+backend/test_db.py
+backend/model_test.py
+
+# Streamlit 비밀 설정 (배포 주소 등)
+.streamlit/secrets.toml

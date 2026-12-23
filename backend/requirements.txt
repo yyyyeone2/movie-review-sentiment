@@ -1,0 +1,12 @@
+# API 서버를 만드는 프레임워크
+fastapi
+# FastAPI 서버를 실제로 실행해 주는 프로그램
+uvicorn[standard]
+# 파이썬 코드로 데이터베이스(SQLite)를 다루는 도구
+sqlalchemy
+# 감성 분석 모델(ONNX) 실행
+onnxruntime
+# 리뷰 글자를 토큰(숫자)으로 바꾸는 도구 (tokenizer.json 읽기)
+tokenizers
+# 배열 계산
+numpy
