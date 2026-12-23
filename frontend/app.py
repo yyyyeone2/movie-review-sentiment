@@ -5,6 +5,7 @@
 # 모든 데이터는 백엔드에서 관리함 (Streamlit 안에는 따로 저장하지 않음)
 
 import os
+import time
 from datetime import date, datetime
 import pandas as pd        # 리뷰 목록을 표로 보여줄 때 사용
 import requests            # 백엔드에 요청을 보내는 라이브러리
@@ -51,6 +52,21 @@ def api_delete(path):
         return False
 
 
+def wait_for_server(max_wait=120, interval=5):
+    """
+    백엔드 서버가 대답할 때까지 기다린다. 대답하면 서버 상태(JSON), 끝내 대답이 없으면 None.
+    무료 서버(Render)는 잠들어 있다가 깨어나는 동안 502/503 오류를 바로 돌려주기 때문에,
+    한 번 실패했다고 바로 포기하지 않고 interval초마다 다시 물어봄 (최대 max_wait초)
+    """
+    start = time.time()
+    while time.time() - start < max_wait:
+        status = api_get("/")
+        if status is not None:
+            return status
+        time.sleep(interval)   # 잠깐 쉬었다가 다시 시도
+    return None
+
+
 def format_datetime(text):
     """'2026-12-22T10:05:31.123' 같은 글자를 '2026-12-22 10:05'로 바꾼다."""
     try:
@@ -73,8 +89,8 @@ st.title("영화 리뷰 서비스")
 st.caption("영화 정보와 사용자 리뷰를 모으고, 리뷰의 감성(긍정/부정)을 AI가 자동으로 분석합니다.")
 
 # 무료 서버는 한동안 요청이 없으면 잠들어서, 첫 접속 때 깨어나는 데 최대 1분 정도 걸릴 수 있음
-with st.spinner("백엔드 서버에 연결하는 중... (처음 접속하면 최대 1분 정도 걸릴 수 있음)"):
-    server_status = api_get("/")
+with st.spinner("백엔드 서버에 연결하는 중... (처음 접속하면 최대 1~2분 정도 걸릴 수 있음)"):
+    server_status = wait_for_server()
 if server_status is None:
     st.error(f"백엔드 서버({API_URL})에 연결할 수 없습니다. FastAPI 서버가 켜져 있는지 확인해 주세요.")
     st.stop()   # 서버가 없으면 아래 화면은 그리지 않음
